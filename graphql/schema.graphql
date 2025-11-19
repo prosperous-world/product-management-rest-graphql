@@ -1,0 +1,13 @@
+type Product {
+    id: ID!
+    name: String!
+    price: Float!
+    created_at: String
+    updated_at: String
+}
+
+type Query {
+    products: [Product!]! @all(model: "Product")
+    product(id: ID! @eq): Product @find(model: "Product")
+}
+
