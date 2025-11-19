@@ -1,18 +1,19 @@
 # Product Catalog API
 
-A simple product catalog API built with Laravel (PHP) featuring both REST and GraphQL endpoints, with a React frontend.
+A simple product catalog API built with Laravel 11 (PHP) featuring both REST and GraphQL endpoints, with a React frontend.
 
 ## Features
 
+- **Laravel 11** with PHP 8.2+
 - **RESTful API** endpoints for product management
-- **GraphQL** endpoint for flexible data queries
+- **GraphQL** endpoint for flexible data queries (using Lighthouse)
 - **SQLite** database for easy setup
 - **Input validation** for product creation
 - **React frontend** with modern UI
 
 ## Requirements
 
-- PHP >= 8.1
+- PHP >= 8.2
 - Composer
 - Node.js >= 16.x and npm
 - SQLite extension for PHP
@@ -83,7 +84,11 @@ A simple product catalog API built with Laravel (PHP) featuring both REST and Gr
    npm install
    ```
 
-3. **Start the development server:**
+3. **Configure webpack dev server (optional but recommended):**
+   
+   A `.env` file is already created in the `frontend` directory with `DANGEROUSLY_DISABLE_HOST_CHECK=true` to fix webpack dev server host checking issues when using a proxy.
+
+4. **Start the development server:**
    ```bash
    npm start
    ```
@@ -206,6 +211,7 @@ The SQL schema file is available at `database/schema.sql`.
 ├── app/
 │   ├── Http/
 │   │   └── Controllers/
+│   │       ├── Controller.php
 │   │       └── ProductController.php
 │   └── Models/
 │       └── Product.php
@@ -217,6 +223,7 @@ The SQL schema file is available at `database/schema.sql`.
 │   │   └── 2024_01_01_000000_create_products_table.php
 │   └── schema.sql
 ├── frontend/
+│   ├── .env
 │   ├── public/
 │   ├── src/
 │   │   ├── App.js
@@ -276,6 +283,18 @@ The React frontend provides:
 3. **GraphQL endpoint not found:**
    - Verify Lighthouse package is installed: `composer require nuwave/lighthouse`
    - Check `config/lighthouse.php` configuration
+
+4. **Webpack dev server "allowedHosts" error:**
+   - The `.env` file in the `frontend` directory should contain `DANGEROUSLY_DISABLE_HOST_CHECK=true`
+   - This is already configured, but if you encounter the error, verify the `.env` file exists
+
+5. **GraphQL DisableIntrospection type error:**
+   - This has been fixed in the `config/lighthouse.php` file
+   - The configuration now properly converts boolean values to integers for compatibility with newer versions of webonyx/graphql-php
+
+6. **Controller class not found:**
+   - The base `Controller` class is located at `app/Http/Controllers/Controller.php`
+   - This is required for Laravel 11 compatibility
 
 ## License
 

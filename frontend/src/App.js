@@ -3,8 +3,8 @@ import axios from 'axios';
 import { GraphQLClient, gql } from 'graphql-request';
 import './App.css';
 
-const API_BASE_URL = 'http://localhost:8001/api';
-const GRAPHQL_URL = 'http://localhost:8001/graphql';
+const API_BASE_URL = 'http://localhost:8000/api';
+const GRAPHQL_URL = 'http://localhost:8000/graphql';
 
 const graphQLClient = new GraphQLClient(GRAPHQL_URL);
 
